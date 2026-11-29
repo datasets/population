@@ -1,10 +1,18 @@
 {
-  "description": "Population figures for countries, regions (e.g. Asia) and the world. Data comes originally from World Bank and has been converted into standard CSV.",
+  "description": "Total population of countries and territories covered by the World Bank, World Bank regional and income groups, and the world, each year from 1960 to 2025, in number of people (midyear estimates), from the World Bank's World Development Indicators.",
   "keywords": [
-    "Population",
-    "World",
-    "Time series"
+    "population",
+    "demographics",
+    "countries",
+    "world",
+    "World Bank",
+    "World Development Indicators",
+    "annual",
+    "time series"
   ],
+  "temporalCoverage": "1960/2025",
+  "spatialCoverage": "World: countries and territories, World Bank regional and income groups, and the world total",
+  "citation": "World Bank, World Development Indicators, Population, total, indicator SP.POP.TOTL. Packaged by DataHub, https://datahub.io/core/population.",
   "last_updated": "2023-05-04",
   "licenses": [
     {
@@ -23,35 +31,104 @@
         "fields": [
           {
             "name": "Country Name",
-            "type": "string"
+            "type": "string",
+            "description": "Country, region or income group name as given by the World Bank (text, no unit)"
           },
           {
             "name": "Country Code",
-            "type": "string"
+            "type": "string",
+            "description": "World Bank three-letter economy or group code, generally matching ISO 3166-1 alpha-3 for countries, with exceptions such as XKX (Kosovo) and CHI (Channel Islands); WLD = world; text, no unit"
           },
           {
             "name": "Year",
-            "type": "year"
+            "type": "year",
+            "description": "Calendar year of the observation (YYYY)"
           },
           {
             "name": "Value",
-            "type": "number"
+            "type": "number",
+            "description": "Total population, in number of people (midyear estimate)"
           }
         ]
-      }
+      },
+      "description": "Total population by country, regional and income group and world, one row per year, in number of people."
     }
   ],
   "sources": [
     {
       "name": "World Bank",
-      "path": "http://data.worldbank.org/indicator/SP.POP.TOTL",
-      "title": "World Bank"
+      "path": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "title": "World Bank, World Development Indicators: Population, total, indicator SP.POP.TOTL"
     }
   ],
-  "title": "Population figures for countries, regions (e.g. Asia) and the world",
+  "title": "Population by Country, Region and World, Annual 1960-2025",
   "version": "2023-03-30",
   "collection": "demographics",
   "has_solutions": [
     "global-country-region-reference-data"
+  ],
+  "views": [
+    {
+      "name": "world-population",
+      "title": "World population, billions of people, 1960-2025",
+      "description": "The world's population has grown to 2.7 times its 1960 level of 3.02 billion, passing 7 billion in 2010 and 8 billion in 2023. Growth peaked at 2.1% a year in 1963 and had slowed to 0.9% by 2025.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum['Country Code'] == 'WLD'"
+          },
+          {
+            "calculate": "datum.Value / 1e9",
+            "as": "billions"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d"
+            },
+            "scale": {
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "billions",
+            "type": "quantitative",
+            "scale": {
+              "zero": true
+            },
+            "axis": {
+              "title": "Billions of people"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Year",
+              "type": "quantitative",
+              "format": "d"
+            },
+            {
+              "field": "billions",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "Billions of people"
+            }
+          ]
+        }
+      }
+    }
   ]
 }

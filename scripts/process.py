@@ -1,4 +1,5 @@
 import csv
+import json
 import os
 import tempfile
 import zipfile
@@ -55,5 +56,112 @@ def process(filename, output_path):
         writer.writerows(outlines)
 
 
+# World Bank codes for regional and income-group aggregates, not individual countries.
+AGGREGATE_CODES = {
+    "AFE", "AFW", "ARB", "CEB", "CSS", "EAP", "EAR", "EAS", "ECA", "ECS",
+    "EMU", "EUU", "FCS", "HIC", "HPC", "IBD", "IBT", "IDA", "IDB", "IDX",
+    "INX", "LAC", "LCN", "LDC", "LIC", "LMC", "LMY", "LTE", "MEA", "MIC",
+    "MNA", "NAC", "OED", "OSS", "PRE", "PSS", "PST", "SAS", "SSA", "SSF",
+    "SST", "TEA", "TEC", "TLA", "TMN", "TSA", "TSS", "UMC", "WLD",
+}
+
+
+def billions(value):
+    return f"{value / 1e9:.2f} billion"
+
+
+def summarise(path):
+    """The facts the README opening, "What stands out" and the chart quote.
+
+    Every number is computed from population.csv so the text never goes stale.
+    """
+    values, names = {}, {}
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            values.setdefault(row["Country Code"], {})[int(row["Year"])] = float(row["Value"])
+            names[row["Country Code"]] = row["Country Name"]
+    world = values["WLD"]
+    first_year, latest = min(world), max(world)
+    countries = sorted(
+        (c for c in values if c not in AGGREGATE_CODES and latest in values[c]),
+        key=lambda c: values[c][latest],
+        reverse=True,
+    )
+    growth = {y: world[y] / world[y - 1] - 1 for y in world if y - 1 in world}
+    peak_growth_year = max(growth, key=growth.get)
+    return {
+        "first_year": first_year,
+        "latest": latest,
+        "world": world[latest],
+        "world_first": world[first_year],
+        "multiple": world[latest] / world[first_year],
+        "billion_years": [
+            (n, min(y for y in world if world[y] >= n * 1e9))
+            for n in range(4, int(world[latest] // 1e9) + 1)
+        ],
+        "peak_growth": growth[peak_growth_year],
+        "peak_growth_year": peak_growth_year,
+        "latest_growth": growth[latest],
+        "largest": [(names[c], values[c][latest]) for c in countries[:2]],
+    }
+
+
+def opening_sentence(s):
+    (first, first_value), (second, second_value) = s["largest"]
+    return (
+        f"The world's population was {billions(s['world'])} in {s['latest']}, according to the World Bank; "
+        f"the most populous countries were {first} ({billions(first_value)}) and {second} ({billions(second_value)})."
+    )
+
+
+def stands_out(s):
+    milestones = " and ".join(f"{n} billion in {y}" for n, y in s["billion_years"][-2:])
+    return (
+        f"The world's population has grown to {s['multiple']:.1f} times its {s['first_year']} level of "
+        f"{billions(s['world_first'])}, passing {milestones}. Growth peaked at "
+        f"{s['peak_growth']:.1%} a year in {s['peak_growth_year']} and had slowed to "
+        f"{s['latest_growth']:.1%} by {s['latest']}."
+    )
+
+
+def update_readme(s, path="README.md"):
+    """Rewrite the README's opening paragraph and its "What stands out" section from the data."""
+    with open(path) as f:
+        text = f.read()
+    head, rest = text.split("\n## What stands out\n", 1)
+    _, after = rest.split("\n## ", 1)
+    intro = head.split("\n\n", 1)[1]
+    text = f"{opening_sentence(s)}\n\n{intro}\n## What stands out\n\n{stands_out(s)}\n\n## {after}"
+    with open(path, "w") as f:
+        f.write(text)
+
+
+def update_datapackage(s, path="datapackage.json"):
+    with open(path) as f:
+        dp = json.load(f)
+    span = f"{s['first_year']}-{s['latest']}"
+    dp["title"] = f"Population by Country, Region and World, Annual {span}"
+    dp["description"] = (
+        f"Total population of countries and territories covered by the World Bank, World Bank regional and income groups, and the world, "
+        f"each year from {s['first_year']} to {s['latest']}, in number of people (midyear estimates), "
+        f"from the World Bank's World Development Indicators."
+    )
+    dp["temporalCoverage"] = f"{s['first_year']}/{s['latest']}"
+    for view in dp.get("views", []):
+        if view.get("name") == "world-population":
+            view["title"] = f"World population, billions of people, {span}"
+            view["description"] = stands_out(s)
+    with open(path, "w") as f:
+        json.dump(dp, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def summarise_and_update():
+    s = summarise(os.path.join("data", "population.csv"))
+    update_datapackage(s)
+    update_readme(s)
+
+
 if __name__ == "__main__":
     download()
+    summarise_and_update()

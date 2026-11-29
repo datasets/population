@@ -1,34 +1,37 @@
-<a className="gh-badge" href="https://datahub.io/core/population"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
+The world's population was 8.22 billion in 2025, according to the World Bank; the most populous countries were India (1.46 billion) and China (1.41 billion).
 
-Population figures for countries, regions (e.g. Asia) and the world. Data comes
-originally from World Bank and has been converted into standard CSV.
+Total population of countries and territories covered by the World Bank, World Bank regional and income groups, and the world, each year from 1960, as published by the World Bank (indicator SP.POP.TOTL).
+
+## What stands out
+
+The world's population has grown to 2.7 times its 1960 level of 3.02 billion, passing 7 billion in 2010 and 8 billion in 2023. Growth peaked at 2.1% a year in 1963 and had slowed to 0.9% by 2025.
 
 ## Data
 
-The data is sourced from this [World Bank dataset][wb] which in turn lists as
-sources: *(1) United Nations Population Division. World Population Prospects,
-(2) United Nations Statistical Division. Population and Vital Statistics Reprot
-(various years), (3) Census reports and other statistical publications from
-national statistical offices, (4) Eurostat: Demographic Statistics, (5)
-Secretariat of the Pacific Community: Statistics and Demography Programme, and
-(6) U.S. Census Bureau: International Database.*
+`data/population.csv`: one row per country or group per year; years with no value are left out.
 
-[wb]: http://data.worldbank.org/indicator/SP.POP.TOTL
+- `Country Name`: country, region or income group name as the World Bank gives it (text).
+- `Country Code`: World Bank three-letter economy or group code, generally matching ISO 3166-1 alpha-3 for countries, with exceptions such as `XKX` (Kosovo) and `CHI` (Channel Islands); `WLD` is the world and `EUU` the European Union.
+- `Year`: calendar year (YYYY).
+- `Value`: total population, in number of people (midyear estimate).
 
-## Preparation
+## Caveats
 
-The `population.csv` is processed using `scripts/process.py` script.
+- The World Bank counts all residents regardless of legal status or citizenship, as midyear estimates. Recent years are estimates and projections, not census counts, and are revised as new censuses and UN estimates arrive, so past values can change from one refresh to the next.
+- The file mixes countries with regional and income groups, so do not add up its rows; use `WLD` for the world total.
 
-```
-    pip install -r scripts/requirements.txt
-    python scripts/process.py
-```
+## Source and licence
 
-## Automation
+World Bank, World Development Indicators, [Population, total (SP.POP.TOTL)][wb], which lists its underlying sources on the indicator page.
 
-Up-to-date (auto-updates on quarterly basis) population dataset could be found on the datahub.io:
-https://datahub.io/core/population
+Licence: this Data Package is licensed by its maintainers under the [Public Domain Dedication and License (PDDL)](http://opendatacommons.org/licenses/pddl/1.0/). The World Bank publishes the underlying data under CC BY 4.0; please credit World Bank, World Development Indicators.
 
-## License
+## Cite as
 
-This Data Package is licensed by its maintainers under the [Public Domain Dedication and License (PDDL)](http://opendatacommons.org/licenses/pddl/1.0/).
+World Bank, World Development Indicators, Population, total, indicator SP.POP.TOTL. Packaged by DataHub, https://datahub.io/core/population.
+
+## Upkeep
+
+Updated quarterly: a GitHub Actions job runs `scripts/process.py` on the first of January, April, July and October, which downloads the latest World Bank file, rebuilds the CSV, and rewrites the opening sentence, "What stands out" and the chart text from the data. To run it by hand: `pip install -r scripts/requirements.txt && python scripts/process.py`.
+
+[wb]: https://data.worldbank.org/indicator/SP.POP.TOTL

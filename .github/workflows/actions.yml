@@ -39,7 +39,7 @@ jobs:
 
       - name: Commit and push changes
         run: |
-          git add data
+          git add data README.md datapackage.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
