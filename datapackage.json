@@ -130,5 +130,11 @@
         }
       }
     }
-  ]
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }
