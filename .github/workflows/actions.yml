@@ -32,6 +32,8 @@ jobs:
           source venv/bin/activate
           python scripts/process.py
 
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+
       - name: Configure Git
         run: |
           git config --global user.email "actions@users.noreply.github.com"
