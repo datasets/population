@@ -136,21 +136,54 @@ def update_readme(s, path="README.md"):
         f.write(text)
 
 
+NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def times_in_words(multiple):
+    """2.7 -> "nearly three times"; 2.3 -> "more than two times"."""
+    whole = int(multiple)
+    if multiple - whole >= 0.5:
+        return f"nearly {NUMBER_WORDS.get(whole + 1, whole + 1)} times"
+    return f"more than {NUMBER_WORDS.get(whole, whole)} times"
+
+
+def latest_milestone(s):
+    return s["billion_years"][-1]
+
+
+def page_description(s):
+    n, year = latest_milestone(s)
+    return (
+        f"The world's population passed {n} billion in {year}, {times_in_words(s['multiple'])} the "
+        f"{round(s['world_first'] / 1e9)} billion of {s['first_year']}. Population of every country, region and "
+        f"income group each year since {s['first_year']}, from the World Bank."
+    )
+
+
+def view_title(s):
+    n, year = latest_milestone(s)
+    return f"The world's population passed {n} billion in {year}"
+
+
+def view_description(s):
+    decade = s["peak_growth_year"] // 10 * 10
+    latest = "under 1% now" if s["latest_growth"] < 0.01 else f"{s['latest_growth']:.1%} by {s['latest']}"
+    return (
+        f"World population each year since {s['first_year']}, in billions. It has grown {s['multiple']:.1f} times "
+        f"since {s['first_year']}, and growth has slowed from {s['peak_growth']:.1%} a year in the {decade}s to {latest}."
+    )
+
+
 def update_datapackage(s, path="datapackage.json"):
     with open(path) as f:
         dp = json.load(f)
-    span = f"{s['first_year']}-{s['latest']}"
-    dp["title"] = f"Population by Country, Region and World, Annual {span}"
-    dp["description"] = (
-        f"Total population of countries and territories covered by the World Bank, World Bank regional and income groups, and the world, "
-        f"each year from {s['first_year']} to {s['latest']}, in number of people (midyear estimates), "
-        f"from the World Bank's World Development Indicators."
-    )
+    dp["title"] = "Population by Country and Region"
+    dp["description"] = page_description(s)
     dp["temporalCoverage"] = f"{s['first_year']}/{s['latest']}"
     for view in dp.get("views", []):
         if view.get("name") == "world-population":
-            view["title"] = f"World population, billions of people, {span}"
-            view["description"] = stands_out(s)
+            view["title"] = view_title(s)
+            view["description"] = view_description(s)
     with open(path, "w") as f:
         json.dump(dp, f, indent=2, ensure_ascii=False)
         f.write("\n")
