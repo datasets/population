@@ -1,5 +1,5 @@
 {
-  "description": "Total population of countries and territories covered by the World Bank, World Bank regional and income groups, and the world, each year from 1960 to 2025, in number of people (midyear estimates), from the World Bank's World Development Indicators.",
+  "description": "The world's population passed 8 billion in 2023, nearly three times the 3 billion of 1960. Population of every country, region and income group each year since 1960, from the World Bank.",
   "keywords": [
     "population",
     "demographics",
@@ -61,7 +61,7 @@
       "title": "World Bank, World Development Indicators: Population, total, indicator SP.POP.TOTL"
     }
   ],
-  "title": "Population by Country, Region and World, Annual 1960-2025",
+  "title": "Population by Country and Region",
   "version": "2023-03-30",
   "collection": "demographics",
   "has_solutions": [
@@ -70,8 +70,8 @@
   "views": [
     {
       "name": "world-population",
-      "title": "World population, billions of people, 1960-2025",
-      "description": "The world's population has grown to 2.7 times its 1960 level of 3.02 billion, passing 7 billion in 2010 and 8 billion in 2023. Growth peaked at 2.1% a year in 1963 and had slowed to 0.9% by 2025.",
+      "title": "The world's population passed 8 billion in 2023",
+      "description": "World population each year since 1960, in billions. It has grown 2.7 times since 1960, and growth has slowed from 2.1% a year in the 1960s to under 1% now.",
       "resources": [
         "population"
       ],
@@ -90,7 +90,7 @@
         ],
         "mark": {
           "type": "line",
-          "strokeWidth": 2
+          "color": "#111827"
         },
         "encoding": {
           "x": {
@@ -98,7 +98,9 @@
             "type": "quantitative",
             "axis": {
               "title": null,
-              "format": "d"
+              "format": "d",
+              "tickCount": 7,
+              "grid": false
             },
             "scale": {
               "zero": false
@@ -111,20 +113,21 @@
               "zero": true
             },
             "axis": {
-              "title": "Billions of people"
+              "title": "World population (billions)"
             }
           },
           "tooltip": [
             {
               "field": "Year",
               "type": "quantitative",
-              "format": "d"
+              "format": "d",
+              "title": "Year"
             },
             {
               "field": "billions",
               "type": "quantitative",
               "format": ".2f",
-              "title": "Billions of people"
+              "title": "World population (billions)"
             }
           ]
         }
