@@ -66,6 +66,19 @@ AGGREGATE_CODES = {
 }
 
 
+def year_reached(world, target):
+    """Calendar year in which the world passed `target`, from the midyear figures.
+
+    Taking the first midyear figure above the target dates a crossing in the second half of a year
+    to the year after: 7.99 billion at mid-2022 and 8.06 billion at mid-2023 means 8 billion fell in 2022.
+    """
+    after = min(y for y in world if world[y] >= target)
+    if after - 1 not in world:
+        return after
+    before = world[after - 1]
+    return int(after - 0.5 + (target - before) / (world[after] - before))
+
+
 def billions(value):
     return f"{value / 1e9:.2f} billion"
 
@@ -96,7 +109,7 @@ def summarise(path):
         "world_first": world[first_year],
         "multiple": world[latest] / world[first_year],
         "billion_years": [
-            (n, min(y for y in world if world[y] >= n * 1e9))
+            (n, year_reached(world, n * 1e9))
             for n in range(4, int(world[latest] // 1e9) + 1)
         ],
         "peak_growth": growth[peak_growth_year],

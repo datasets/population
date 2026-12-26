@@ -4,7 +4,7 @@ Total population of countries and territories covered by the World Bank, World B
 
 ## What stands out
 
-The world's population has grown to 2.7 times its 1960 level of 3.02 billion, passing 7 billion in 2010 and 8 billion in 2023. Growth peaked at 2.1% a year in 1963 and had slowed to 0.9% by 2025.
+The world's population has grown to 2.7 times its 1960 level of 3.02 billion, passing 7 billion in 2010 and 8 billion in 2022. Growth peaked at 2.1% a year in 1963 and had slowed to 0.9% by 2025.
 
 ## Data
 

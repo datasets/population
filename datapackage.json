@@ -1,5 +1,5 @@
 {
-  "description": "The world's population passed 8 billion in 2023, nearly three times the 3 billion of 1960. Population of every country, region and income group each year since 1960, from the World Bank.",
+  "description": "The world's population passed 8 billion in 2022, nearly three times the 3 billion of 1960. Population of every country, region and income group each year since 1960, from the World Bank.",
   "keywords": [
     "population",
     "demographics",
@@ -70,7 +70,7 @@
   "views": [
     {
       "name": "world-population",
-      "title": "The world's population passed 8 billion in 2023",
+      "title": "The world's population passed 8 billion in 2022",
       "description": "World population each year since 1960, in billions. It has grown 2.7 times since 1960, and growth has slowed from 2.1% a year in the 1960s to under 1% now.",
       "resources": [
         "population"
