@@ -6,6 +6,10 @@ Total population of countries and territories covered by the World Bank, World B
 
 The world's population has grown to 2.7 times its 1960 level of 3.02 billion, passing 7 billion in 2010 and 8 billion in 2022. Growth peaked at 2.1% a year in 1963 and had slowed to 0.9% by 2025.
 
+## Stories from this data
+
+- [Americans lose more on gambling than they spend on shows, sport, film and museums](https://datahub.io/blog/americans-gambling-losses): In 2025 Americans' gambling losses came to about $630 a head, against $380 for live shows, spectator sport, cinema and museums put together.
+
 ## Data
 
 `data/population.csv`: one row per country or group per year; years with no value are left out.
