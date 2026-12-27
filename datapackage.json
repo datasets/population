@@ -69,6 +69,271 @@
   ],
   "views": [
     {
+      "name": "nigeria-russia",
+      "title": "Nigeria overtook Russia in 2005 and by 2025 had 94 million more people",
+      "description": "Population each year since 1960, in millions. Russia peaked at 149 million in 1992.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "titleFontWeight": "normal",
+            "labelColor": "#4b5563",
+            "titleColor": "#4b5563",
+            "gridColor": "#e5e7eb",
+            "domainColor": "#d1d5db",
+            "tickColor": "#d1d5db"
+          }
+        },
+        "transform": [
+          {
+            "filter": "datum['Country Code'] == 'NGA' || datum['Country Code'] == 'RUS'"
+          },
+          {
+            "calculate": "isDate(datum['Year']) ? year(toNumber(datum['Year']) + 50000000) : toNumber(datum['Year'])",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.Value) / 1e6",
+            "as": "m"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false,
+                  "nice": false,
+                  "domain": [
+                    1960,
+                    2026
+                  ]
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "grid": false,
+                  "tickCount": {
+                    "expr": "width < 450 ? 4 : 8"
+                  }
+                }
+              },
+              "y": {
+                "field": "m",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million people",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    260
+                  ],
+                  "nice": false
+                }
+              },
+              "color": {
+                "field": "Country Code",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "NGA",
+                    "RUS"
+                  ],
+                  "range": [
+                    "#f97316",
+                    "#111827"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "Country Name",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "m",
+                  "type": "quantitative",
+                  "format": ".0f",
+                  "title": "Million people"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum['Country Code'] == 'NGA' && datum.yr == datum.last"
+              },
+              {
+                "calculate": "'Nigeria ' + format(datum.m, '.0f') + 'm'",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -22,
+              "dy": -12,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#f97316",
+              "baseline": "middle"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum['Country Code'] == 'RUS' && datum.yr == datum.last"
+              },
+              {
+                "calculate": "'Russia ' + format(datum.m, '.0f') + 'm'",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 0,
+              "dy": 17,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "baseline": "middle"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum['Country Code'] == 'NGA' && datum.yr == 1960"
+              },
+              {
+                "calculate": "'Nigeria ' + format(datum.m, '.0f') + 'm'",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": 18,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#f97316",
+              "baseline": "middle"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum['Country Code'] == 'RUS' && datum.yr == 1960"
+              },
+              {
+                "calculate": "'Russia ' + format(datum.m, '.0f') + 'm'",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": -36,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "baseline": "middle"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "world-population",
       "title": "The world's population passed 8 billion in 2022",
       "description": "World population each year since 1960, in billions. It has grown 2.7 times since 1960, and growth has slowed from 2.1% a year in the 1960s to under 1% now.",
