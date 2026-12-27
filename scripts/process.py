@@ -115,14 +115,23 @@ def summarise(path):
         "peak_growth": growth[peak_growth_year],
         "peak_growth_year": peak_growth_year,
         "latest_growth": growth[latest],
+        "nigeria_lead": values["NGA"][latest] - values["RUS"][latest],
         "largest": [(names[c], values[c][latest]) for c in countries[:2]],
     }
+
+
+def lead_sentence(s):
+    """Nigeria against Russia, then and now."""
+    return (
+        f"In {s['first_year']} Russia had more than twice as many people as Nigeria. "
+        f"By {s['latest']} Nigeria had {s['nigeria_lead'] / 1e6:.0f} million more."
+    )
 
 
 def opening_sentence(s):
     (first, first_value), (second, second_value) = s["largest"]
     return (
-        f"The world's population was {billions(s['world'])} in {s['latest']}, according to the World Bank; "
+        f"{lead_sentence(s)} The world's population was {billions(s['world'])} in {s['latest']}, according to the World Bank; "
         f"the most populous countries were {first} ({billions(first_value)}) and {second} ({billions(second_value)})."
     )
 
@@ -149,27 +158,14 @@ def update_readme(s, path="README.md"):
         f.write(text)
 
 
-NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
-
-
-def times_in_words(multiple):
-    """2.7 -> "nearly three times"; 2.3 -> "more than two times"."""
-    whole = int(multiple)
-    if multiple - whole >= 0.5:
-        return f"nearly {NUMBER_WORDS.get(whole + 1, whole + 1)} times"
-    return f"more than {NUMBER_WORDS.get(whole, whole)} times"
-
-
 def latest_milestone(s):
     return s["billion_years"][-1]
 
 
 def page_description(s):
-    n, year = latest_milestone(s)
     return (
-        f"The world's population passed {n} billion in {year}, {times_in_words(s['multiple'])} the "
-        f"{round(s['world_first'] / 1e9)} billion of {s['first_year']}. Population of every country, region and "
-        f"income group each year since {s['first_year']}, from the World Bank."
+        f"{lead_sentence(s)} Population of every country, region and income group each year since "
+        f"{s['first_year']}, from the World Bank."
     )
 
 

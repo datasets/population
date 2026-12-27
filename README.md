@@ -1,4 +1,4 @@
-The world's population was 8.22 billion in 2025, according to the World Bank; the most populous countries were India (1.46 billion) and China (1.41 billion).
+In 1960 Russia had more than twice as many people as Nigeria. By 2025 Nigeria had 94 million more. The world's population was 8.22 billion in 2025, according to the World Bank; the most populous countries were India (1.46 billion) and China (1.41 billion).
 
 Total population of countries and territories covered by the World Bank, World Bank regional and income groups, and the world, each year from 1960, as published by the World Bank (indicator SP.POP.TOTL).
 
