@@ -6,6 +6,10 @@ Total population of countries and territories covered by the World Bank, World B
 
 The world's population has grown to 2.7 times its 1960 level of 3.02 billion, passing 7 billion in 2010 and 8 billion in 2022. Growth peaked at 2.1% a year in 1963 and had slowed to 0.9% by 2025.
 
+## Stories from this data
+
+- [Birth rates are now below replacement in most countries](https://datahub.io/blog/birth-rates): In 130 of the world's 237 countries and territories, women were having fewer than 2.1 children each in 2023, roughly what it takes to replace a generation. In 1990 it was 60.
+
 ## Data
 
 `data/population.csv`: one row per country or group per year; years with no value are left out.
