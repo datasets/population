@@ -129,10 +129,7 @@
                 "scale": {
                   "zero": false,
                   "nice": false,
-                  "domain": [
-                    1960,
-                    2026
-                  ]
+                  "domainMin": 1960
                 },
                 "axis": {
                   "title": null,
